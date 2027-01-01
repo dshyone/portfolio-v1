@@ -33,8 +33,9 @@ const GROUPS = [
     { ...px('intro-above', 'Space from quote', 0, 400), also: { 'intro-place': 'flex-start' } }, px('intro-width', 'Width', 180, 700),
     px('intro-size', 'Size', 12, 40, .5), weight('intro-weight'), bare('intro-leading', 'Line height', .9, 2, .01, '×'),
     bare('page-bottom', 'Space at bottom', 0, 200, 1, 'px')]],
-  ['Say hi', [
+  ['Buttons', [
     px('hi-top', 'Space above', 0, 120), px('hi-size', 'Size', 12, 60, .5), weight('hi-weight'), em('hi-tracking', 'Letter spacing', -.06, .1, .005),
+    px('hi-between', 'Gap between', 0, 120),
     px('arrow-gap', 'Gap to arrow', 0, 40), px('arrow-size', 'Arrow size', 8, 48)]],
   ['Lantern', [px('lantern-right', 'From right edge', 20, 400), px('lantern-rope', 'Rope length', 0, 400), px('lantern-size', 'Size', 40, 400, .1)]],
 ];
@@ -183,7 +184,7 @@ function draw() {
   if (visible('columns', ['columns', 'gutter', 'edge', 'quote-col', 'intro-col']) && cw > 0)
     for (let i = 0; i < cols; i++) out.push(`<i class="col" style="left:${n((edge + i * (cw + gut)) * s)}px;width:${n(cw * s)}px"></i>`);
 
-  const name = q('.top__name'), role = q('.top__role'), quote = q('.quote__text'), by = q('.quote__by'), intro = q('.intro p'), hi = q('.say-hi'), word = q('.say-hi span'), arrow = q('.say-hi img');
+  const name = q('.top__name'), role = q('.top__role'), quote = q('.quote__text'), by = q('.quote__by'), intro = q('.intro p'), hi = q('.action'), about = q('.action + .action'), word = q('.action + .action span'), arrow = q('.action + .action img');
   const [who, job] = [...doc.querySelectorAll('.quote__by span')].map(e => e.getBoundingClientRect()), y0 = -win.scrollY, page = doc.documentElement.scrollHeight + y0;
   const stacked = role.top >= name.bottom - 1, head = Math.max(name.bottom, role.bottom);
 
@@ -201,7 +202,7 @@ function draw() {
   type('.quote__text', quote, 'Quote', ['quote-size', 'quote-weight', 'quote-leading', 'quote-tracking', 'quote-min', 'quote-max'], 'above');
   type('.quote__by', new DOMRect(by.x, by.y, Math.max(who.width, job.width), by.height), 'Credit', ['by-size', 'by-weight'], 'below');
   type('.intro p', intro, 'Intro', ['intro-size', 'intro-weight', 'intro-leading'], 'above');
-  type('.say-hi span', word, 'Link', ['hi-size', 'hi-weight', 'hi-tracking'], 'right', arrow);
+  type('.action span', q('.action span'), 'Button', ['hi-size', 'hi-weight', 'hi-tracking'], 'below');
 
   v(name.left + 135 / s, y0, name.top, ['edge']);
   h((name.top + name.bottom) / 2, 0, name.left, ['edge']);
@@ -216,8 +217,9 @@ function draw() {
   h(intro.top - 5, intro.left, intro.right, ['intro-width'], 'on');
   h(intro.top + intro.height / 2, intro.right, W, ['intro-col', 'edge'], (W - intro.right) * s > 40 ? 'on' : 'below');
   v(intro.left + intro.width * .6, intro.bottom, hi.top, ['hi-top']);
-  h(hi.bottom + 5, word.right, arrow.left, ['arrow-gap']);
-  v(intro.left + intro.width * .6, hi.bottom, page - (phone ? now('bar-height') : 0), ['page-bottom']);
+  h(about.bottom + 5, word.right, arrow.left, ['arrow-gap']);
+  if (about.top < hi.bottom) h((hi.top + hi.bottom) / 2, hi.right, about.left, ['hi-between'], 'on');
+  v(intro.left + intro.width * .6, about.bottom, page - (phone ? now('bar-height') : 0), ['page-bottom']);
   // The lantern swings, so these use its resting place.
   const lx = W - now('lantern-right'), rope = now('lantern-rope'), ls = now('lantern-size');
   v(lx, 0, rope, ['lantern-rope'], 'left');

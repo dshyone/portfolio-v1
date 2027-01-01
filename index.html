@@ -7,8 +7,8 @@
   <meta name="description" content="Product designer based in Manchester, UK. I design logistics and delivery tools at Ligentia.">
   <link rel="icon" href="assets/arrow.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Delight-Bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=ab2298e5">
-  <link rel="stylesheet" href="styles.css?v=1c309875">
+  <link rel="stylesheet" href="tokens.css?v=e4abb1a6">
+  <link rel="stylesheet" href="styles.css?v=dc8cf26d">
   <link rel="stylesheet" href="lantern/lantern.css?v=10710de3">
   <!-- Before first paint, so a remembered lit lantern never flashes white -->
   <script>try{if(localStorage.getItem('portfolio-lantern')==='1'){const d=document.documentElement;d.classList.add('night');d.style.setProperty('--night','100%');d.style.setProperty('--night-ink','100%')}}catch{}</script>
@@ -40,7 +40,11 @@
       <div class="intro">
         <p>Hi, I’m Chuka. I design logistics and delivery tools at Ligentia, alongside Craig and the team. I’m open to new product design roles.</p>
         <!-- PLACEHOLDER: swap for the real address before publishing. -->
-        <a class="say-hi" href="mailto:you@example.com"><span>SAY HI</span><img src="assets/arrow.svg" width="16" height="16" alt=""></a>
+        <div class="actions">
+          <a class="action" href="mailto:you@example.com"><span>(SAY HI)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></a>
+          <!-- TODO: make this a link once the about page or section exists. -->
+          <button type="button" class="action"><span>(ABOUT ME)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></button>
+        </div>
       </div>
     </main>
   </div>

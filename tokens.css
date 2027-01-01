@@ -68,11 +68,12 @@
     --intro-weight: 400;
     --intro-leading: 1.2778;
     --page-bottom: 48;
-    /* Say hi */
+    /* Buttons */
     --hi-top: 24px;
-    --hi-size: 21px;
+    --hi-size: 18px;
     --hi-weight: 700;
-    --hi-tracking: 0.02em;
+    --hi-tracking: 0em;
+    --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
@@ -128,12 +129,13 @@
     --intro-size: 18px;
     --intro-weight: 400;
     --intro-leading: 1.2778;
-    --page-bottom: 72;
-    /* Say hi */
+    --page-bottom: 76;
+    /* Buttons */
     --hi-top: 24px;
-    --hi-size: 21px;
+    --hi-size: 18px;
     --hi-weight: 700;
-    --hi-tracking: 0.02em;
+    --hi-tracking: 0em;
+    --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
@@ -189,12 +191,13 @@
     --intro-size: 18px;
     --intro-weight: 400;
     --intro-leading: 1.2778;
-    --page-bottom: 72;
-    /* Say hi */
+    --page-bottom: 76;
+    /* Buttons */
     --hi-top: 24px;
-    --hi-size: 21px;
+    --hi-size: 18px;
     --hi-weight: 700;
-    --hi-tracking: 0.02em;
+    --hi-tracking: 0em;
+    --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
