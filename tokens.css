@@ -6,7 +6,7 @@
   --ink-day: #000000;
   --paper-night: #0b0908;
   --ink-night: #fff1da;
-  --bar-day: #eeeeee;
+  --bar-day: #ffffff;
   --bar-night: #2a2420;
   /* Lantern light */
   --light-reach: 210;
@@ -41,6 +41,9 @@
     --menu-tracking: 0.02em;
     --bar-height: 68px;
     --bar-top: 16px;
+    --bar-curve: 24px;
+    --bar-blur: 20px;
+    --bar-opacity: 70%;
     /* Quote */
     --quote-col: 1;
     --quote-top: 40;

@@ -17,7 +17,9 @@ const GROUPS = [
     { key: 'page-show', label: 'Page name', options: { block: 'Shown', none: 'Hidden' } },
     px('page-size', 'Page size', 10, 32, .5), { ...weight('page-weight'), label: 'Page weight' },
     px('menu-size', 'Menu size', 10, 40, .5), { ...weight('menu-weight'), label: 'Menu weight' }, em('menu-tracking', 'Menu spacing', -.06, .1, .005),
-    { ...px('bar-height', 'Bar height', 40, 140), only: 'phone' }, { ...px('bar-top', 'Space in bar', 0, 60), only: 'phone' }]],
+    { ...px('bar-height', 'Bar height', 40, 140), only: 'phone' }, { ...px('bar-top', 'Space in bar', 0, 60), only: 'phone' },
+    { ...px('bar-curve', 'Bar curve', 0, 60), only: 'phone' }, { ...px('bar-blur', 'Bar blur', 0, 60), only: 'phone' },
+    { ...px('bar-opacity', 'Bar opacity', 0, 100), unit: '%', css: '%', only: 'phone' }]],
   ['Quote', [
     bare('quote-col', 'Starts on column', 1, 12), bare('quote-top', 'Space above', 0, 240, 1, 'px'),
     bare('quote-size', 'Size', 16, 96, .5, 'px'), px('quote-min', 'Never below', 12, 64), px('quote-max', 'Never above', 24, 140),
