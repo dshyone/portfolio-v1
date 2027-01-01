@@ -114,9 +114,9 @@
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
-    --lantern-right: 55px;
+    --lantern-right: 46px;
     --lantern-rope: 31px;
-    --lantern-size: 112.6px;
+    --lantern-size: 78.8px;
   }
 }
 
@@ -167,8 +167,8 @@
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
-    --lantern-right: 55px;
+    --lantern-right: 46px;
     --lantern-rope: 31px;
-    --lantern-size: 112.6px;
+    --lantern-size: 78.8px;
   }
 }
