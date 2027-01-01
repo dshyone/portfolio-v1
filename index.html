@@ -7,8 +7,8 @@
   <meta name="description" content="Product designer based in Manchester, UK. I design logistics and delivery tools at Ligentia.">
   <link rel="icon" href="assets/arrow.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Delight-Bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=e4abb1a6">
-  <link rel="stylesheet" href="styles.css?v=dc8cf26d">
+  <link rel="stylesheet" href="tokens.css?v=eb8294c1">
+  <link rel="stylesheet" href="styles.css?v=fabbb59f">
   <link rel="stylesheet" href="lantern/lantern.css?v=10710de3">
   <!-- Before first paint, so a remembered lit lantern never flashes white -->
   <script>try{if(localStorage.getItem('portfolio-lantern')==='1'){const d=document.documentElement;d.classList.add('night');d.style.setProperty('--night','100%');d.style.setProperty('--night-ink','100%')}}catch{}</script>
@@ -28,24 +28,35 @@
       </div>
     </header>
 
-    <main class="hero">
-      <figure class="quote">
-        <blockquote class="quote__text" data-cast>“He brings a friendly, approachable presence to every interaction, making him a joy to work with. His ability to actively listen, take in feedback, and translate it into detailed, well-considered design solutions is excellent.”</blockquote>
-        <figcaption class="quote__by">
-          <span>Craig Whetherall</span>
-          <span>Principal Designer, Ligentia</span>
-        </figcaption>
-      </figure>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <figure class="quote">
+          <blockquote class="quote__text" data-cast>“He brings a friendly, approachable presence to every interaction, making him a joy to work with. His ability to actively listen, take in feedback, and translate it into detailed, well-considered design solutions is excellent.”</blockquote>
+          <figcaption class="quote__by">
+            <span>Craig Whetherall</span>
+            <span>Principal Designer, Ligentia</span>
+          </figcaption>
+        </figure>
 
-      <div class="intro">
-        <p>Hi, I’m Chuka. I design logistics and delivery tools at Ligentia, alongside Craig and the team. I’m open to new product design roles.</p>
-        <!-- PLACEHOLDER: swap for the real address before publishing. -->
-        <div class="actions">
-          <a class="action" href="mailto:you@example.com"><span>(SAY HI)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></a>
-          <!-- TODO: make this a link once the about page or section exists. -->
-          <button type="button" class="action"><span>(ABOUT ME)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></button>
+        <div class="intro">
+          <p>Hi, I’m Chuka. I design logistics and delivery tools at Ligentia, alongside Craig and the team. I’m open to new product design roles.</p>
+          <!-- PLACEHOLDER: swap for the real address before publishing. -->
+          <div class="actions">
+            <a class="action" href="mailto:you@example.com"><span>(SAY HI)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></a>
+            <!-- TODO: make this a link once the about page or section exists. -->
+            <button type="button" class="action"><span>(ABOUT ME)</span><img src="assets/arrow.svg" width="16" height="16" alt=""></button>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <p class="work__label">(See Selected)</p>
+        <h2 class="work__title" id="work-title" data-cast>Work</h2>
+        <p class="work__lead">In my time at Ligentia, I have designed a feature</p>
+        <!-- PLACEHOLDER: grey box from Figma, swap for the project image. -->
+        <div class="work__pic"></div>
+        <p class="work__copy">enabling customers book single containers for delivery to multiple locations.</p>
+      </section>
     </main>
   </div>
 

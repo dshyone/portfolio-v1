@@ -8,6 +8,8 @@
   --ink-night: #fff1da;
   --bar-day: #ffffff;
   --bar-night: #2a2420;
+  --pic-day: #d9d9d9;
+  --pic-night: #3a332d;
   /* Lantern light */
   --light-reach: 210;
   --light-falloff: 2.2;
@@ -67,7 +69,7 @@
     --intro-size: 18px;
     --intro-weight: 400;
     --intro-leading: 1.2778;
-    --page-bottom: 48;
+    --page-bottom: 40;
     /* Buttons */
     --hi-top: 24px;
     --hi-size: 18px;
@@ -76,6 +78,31 @@
     --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
+    /* Work heading */
+    --work-top: 0;
+    --label-size: 13px;
+    --label-weight: 300;
+    --title-col: 1;
+    --title-align: end;
+    --title-size: 118.3;
+    --title-weight: 400;
+    /* Project */
+    --lead-above: 35;
+    --lead-width: 380px;
+    --lead-size: 18px;
+    --lead-weight: 400;
+    --pic-col: 1;
+    --pic-span: 4;
+    --pic-top: 14;
+    --pic-ratio: 1.1079;
+    --copy-col: 1;
+    --copy-over: -14;
+    --copy-size: 21;
+    --copy-min: 20px;
+    --copy-measure: 15.84em;
+    --copy-weight: 700;
+    --copy-leading: 1.25;
+    --work-bottom: 48;
     /* Lantern */
     --lantern-right: 46px;
     --lantern-rope: 31px;
@@ -138,6 +165,31 @@
     --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
+    /* Work heading */
+    --work-top: 28;
+    --label-size: 13px;
+    --label-weight: 300;
+    --title-col: 2;
+    --title-align: start;
+    --title-size: 96;
+    --title-weight: 400;
+    /* Project */
+    --lead-above: 85;
+    --lead-width: 212px;
+    --lead-size: 18px;
+    --lead-weight: 400;
+    --pic-col: 6;
+    --pic-span: 6;
+    --pic-top: 59;
+    --pic-ratio: 1.1158;
+    --copy-col: 4;
+    --copy-over: 130;
+    --copy-size: 34.13;
+    --copy-min: 26px;
+    --copy-measure: 11.7917em;
+    --copy-weight: 700;
+    --copy-leading: 1.2708;
+    --work-bottom: 48;
     /* Lantern */
     --lantern-right: 119px;
     --lantern-rope: 31px;
@@ -200,6 +252,31 @@
     --hi-between: 40px;
     --arrow-gap: 8px;
     --arrow-size: 16px;
+    /* Work heading */
+    --work-top: 39;
+    --label-size: 13px;
+    --label-weight: 300;
+    --title-col: 2;
+    --title-align: start;
+    --title-size: 135;
+    --title-weight: 400;
+    /* Project */
+    --lead-above: 119;
+    --lead-width: 212px;
+    --lead-size: 18px;
+    --lead-weight: 400;
+    --pic-col: 6;
+    --pic-span: 6;
+    --pic-top: 83;
+    --pic-ratio: 1.1158;
+    --copy-col: 4;
+    --copy-over: 183;
+    --copy-size: 48;
+    --copy-min: 26px;
+    --copy-measure: 11.7917em;
+    --copy-weight: 700;
+    --copy-leading: 1.2708;
+    --work-bottom: 68;
     /* Lantern */
     --lantern-right: 119px;
     --lantern-rope: 69px;

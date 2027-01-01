@@ -37,10 +37,20 @@ const GROUPS = [
     px('hi-top', 'Space above', 0, 120), px('hi-size', 'Size', 12, 60, .5), weight('hi-weight'), em('hi-tracking', 'Letter spacing', -.06, .1, .005),
     px('hi-between', 'Gap between', 0, 120),
     px('arrow-gap', 'Gap to arrow', 0, 40), px('arrow-size', 'Arrow size', 8, 48)]],
+  ['Work heading', [
+    bare('work-top', 'Space above', 0, 240, 1, 'px'), px('label-size', 'Label size', 10, 32, .5), { ...weight('label-weight'), label: 'Label weight' },
+    bare('title-col', 'Starts on column', 1, 12), { key: 'title-align', label: 'Lines up', options: { start: 'Left', end: 'Right' } },
+    bare('title-size', 'Title size', 24, 320, .1, 'px'), { ...weight('title-weight'), label: 'Title weight' }]],
+  ['Project', [
+    bare('lead-above', 'Space above lead', 0, 300, 1, 'px'), px('lead-width', 'Lead width', 100, 700), px('lead-size', 'Lead size', 12, 40, .5), { ...weight('lead-weight'), label: 'Lead weight' },
+    bare('pic-col', 'Image column', 1, 12), bare('pic-span', 'Image columns wide', 1, 12), bare('pic-top', 'Space above image', 0, 300, 1, 'px'), bare('pic-ratio', 'Image shape', .5, 3, .01, 'w/h'),
+    bare('copy-col', 'Text column', 1, 12), bare('copy-over', 'Overlap on image', -80, 400, 1, 'px'), bare('copy-size', 'Text size', 16, 96, .01, 'px'), px('copy-min', 'Never below', 12, 64),
+    em('copy-measure', 'Line width', 6, 30, .0001), { ...weight('copy-weight'), label: 'Text weight' }, bare('copy-leading', 'Line height', .9, 1.8, .01, '×'),
+    bare('work-bottom', 'Space at bottom', 0, 300, 1, 'px')]],
   ['Lantern', [px('lantern-right', 'From right edge', 20, 400), px('lantern-rope', 'Rope length', 0, 400), px('lantern-size', 'Size', 40, 400, .1)]],
 ];
 const SHARED = [
-  ['Colours', [['paper-day', 'Light background'], ['ink-day', 'Light text'], ['paper-night', 'Dark background'], ['ink-night', 'Dark text'], ['bar-day', 'Light menu bar'], ['bar-night', 'Dark menu bar']].map(([key, label]) => ({ key, label, color: true }))],
+  ['Colours', [['paper-day', 'Light background'], ['ink-day', 'Light text'], ['paper-night', 'Dark background'], ['ink-night', 'Dark text'], ['bar-day', 'Light menu bar'], ['bar-night', 'Dark menu bar'], ['pic-day', 'Light image box'], ['pic-night', 'Dark image box']].map(([key, label]) => ({ key, label, color: true }))],
   ['Lantern light', [
     bare('light-reach', 'Reach', 60, 900, 5, 'px'), bare('light-falloff', 'Fade speed', .5, 4, .05), bare('light-floor', 'Text brightness', 0, 1, .01),
     bare('light-warmth', 'Glow', 0, 1, .01), bare('light-flicker', 'Flicker', 0, 1, .05)]],
@@ -48,6 +58,7 @@ const SHARED = [
 // Why a guide can read differently from the number typed in
 const NOTES = {
   Quote: 'Size follows the screen and space above shrinks on short screens, so the guides can show less than these numbers.',
+  Project: 'Text and spaces here grow with the screen, so the guides can differ from these numbers. A minus overlap leaves a gap under the image.',
   Intro: 'Changing the space from quote moves the intro up to follow the quote. Choose Bottom of screen to pin it back down.',
 };
 const DEVICES = {
@@ -118,7 +129,12 @@ function row(p, scope) {
   undo.onclick = () => { delete edits[scope][p.key]; apply(scope === 'all'); show(); r.classList.remove('changed'); };
   r.append(undo); r.show = show; show(); r.sync();
   r.onpointerenter = () => { active = p.key; }; r.onpointerleave = () => { active = null; };
-  r.addEventListener('focusin', () => { active = p.key; }); r.addEventListener('focusout', () => { active = null; });
+  r.addEventListener('focusin', () => {
+    active = p.key;  // and bring its section into the preview
+    const first = groups.querySelector('[data-key="work-top"]')?.closest('details'), last = first?.nextElementSibling, mine = r.closest('details');
+    const sec = doc.querySelector(mine === first || mine === last ? '.work' : '.hero'), b = sec.getBoundingClientRect();
+    if (scope !== 'all' && (b.bottom < size.h * .4 || b.top > size.h * .6)) win.scrollTo({ top: sec === doc.querySelector('.hero') ? 0 : win.scrollY + b.top });
+  }); r.addEventListener('focusout', () => { active = null; });
   return r;
 }
 const shut = new Set();
@@ -157,7 +173,7 @@ function draw() {
   const visible = (layer, keys) => layers[layer] || keys.includes(active);
   const tag = (x, y, text, keys, cls = '', align = 0) => {
     const w = text.length * 6.1 + 8, maxX = W * s - w - 1, maxY = size.h * s - 15;
-    if (y > maxY + 30 || y < -30) return;
+    if (y > maxY + 10 || y < -14) return;
     out.push(`<span class="tag ${cls}${on(keys)}" data-key="${keys[0]}" style="left:${n(Math.max(1, Math.min(maxX, x - w * align)))}px;top:${n(Math.max(1, Math.min(maxY, y)))}px">${text}</span>`);
   };
   // side: where the label sits relative to the line
@@ -185,7 +201,7 @@ function draw() {
     for (let i = 0; i < cols; i++) out.push(`<i class="col" style="left:${n((edge + i * (cw + gut)) * s)}px;width:${n(cw * s)}px"></i>`);
 
   const name = q('.top__name'), role = q('.top__role'), quote = q('.quote__text'), by = q('.quote__by'), intro = q('.intro p'), hi = q('.action'), about = q('.action + .action'), word = q('.action + .action span'), arrow = q('.action + .action img');
-  const [who, job] = [...doc.querySelectorAll('.quote__by span')].map(e => e.getBoundingClientRect()), y0 = -win.scrollY, page = doc.documentElement.scrollHeight + y0;
+  const [who, job] = [...doc.querySelectorAll('.quote__by span')].map(e => e.getBoundingClientRect()), y0 = -win.scrollY, page = q('.hero').bottom;
   const stacked = role.top >= name.bottom - 1, head = Math.max(name.bottom, role.bottom);
 
   type('.top__name', name, 'Name', ['name-size', 'name-weight'], 'above');
@@ -219,7 +235,20 @@ function draw() {
   v(intro.left + intro.width * .6, intro.bottom, hi.top, ['hi-top']);
   h(about.bottom + 5, word.right, arrow.left, ['arrow-gap']);
   if (about.top < hi.bottom) h((hi.top + hi.bottom) / 2, hi.right, about.left, ['hi-between'], 'on');
-  v(intro.left + intro.width * .6, about.bottom, page - (phone ? now('bar-height') : 0), ['page-bottom']);
+  v(intro.left + intro.width * .6, about.bottom, page, ['page-bottom']);
+  const work = q('.work'), lab = q('.work__label'), title = q('.work__title'), lead = q('.work__lead'), pic = q('.work__pic'), copy = q('.work__copy');
+  const range = doc.createRange(); range.selectNodeContents(doc.querySelector('.work__label')); const labText = range.getBoundingClientRect();
+  type('.work__label', labText, 'Label', ['label-size', 'label-weight'], 'right');
+  type('.work__title', title, 'Title', ['title-size', 'title-weight', 'title-col', 'title-align'], 'below');
+  type('.work__lead', lead, 'Lead', ['lead-size', 'lead-weight', 'lead-width'], phone ? 'above' : 'below');
+  type('.work__copy', copy, 'Text', ['copy-size', 'copy-weight', 'copy-leading', 'copy-measure', 'copy-min'], 'below');
+  v(W * .35, work.top, lab.top, ['work-top']);
+  v(lead.left + lead.width * (phone ? .8 : .3), title.bottom, lead.top, ['lead-above'], 'right');
+  v(pic.left + pic.width * .5, phone ? lead.bottom : lab.top, pic.top, ['pic-top']);
+  h(pic.top + pic.height * .3, pic.left, pic.right, ['pic-col', 'pic-span', 'pic-ratio'], 'on');
+  if (copy.top < pic.bottom) v(copy.right + 12, copy.top, pic.bottom, ['copy-over']);
+  else v(pic.left + pic.width * .5, pic.bottom, copy.top, ['copy-over']);
+  v(copy.left + copy.width * .8, copy.bottom, work.bottom, ['work-bottom']);
   // The lantern swings, so these use its resting place.
   const lx = W - now('lantern-right'), rope = now('lantern-rope'), ls = now('lantern-size');
   v(lx, 0, rope, ['lantern-rope'], 'left');

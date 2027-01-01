@@ -17,13 +17,15 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* --wide: like --fit, for the sections you scroll to, so only very short screens shrink them */
+  --wide: calc(100vw / 375);
   --column: calc((100% - 2 * var(--edge) + var(--gutter)) / var(--columns));
 }
 @media (min-width: 768px) {
-  :root { --fit: min(100vw / 1024, 100svh / 614.4); --short: min(1px, 100svh / 864); }
+  :root { --fit: min(100vw / 1024, 100svh / 614.4); --short: min(1px, 100svh / 864); --wide: min(100vw / 1024, 100svh / 455); }
 }
 @media (min-width: 1200px) {
-  :root { --fit: min(100vw / 1440, 100svh / 864); }
+  :root { --fit: min(100vw / 1440, 100svh / 864); --wide: min(100vw / 1440, 100svh / 640); }
 }
 :root.night { color-scheme: dark; }
 
@@ -39,12 +41,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
-}
-
-.page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
 }
 
 /* Top bar: name and role, current page in the centre, menu on the right.
@@ -143,8 +139,9 @@ body {
 }
 @media (prefers-reduced-transparency: reduce) { :root { --bar-opacity: 100% !important; } }
 
+/* With the top bar, fills the first screen. On phones the next section follows straight on. */
 .hero {
-  flex: 1;
+  min-height: calc(100svh - var(--edge) - var(--name-size) * 1.2667);
   display: flex;
   flex-direction: column;
   justify-content: var(--intro-place);  /* flex-start: exact gap below the quote, space-between: intro sits at the bottom */
@@ -207,3 +204,49 @@ body {
 .action::after { content: ""; position: absolute; inset: -11px -8px; }  /* 45px tall tap area */
 .action:focus-visible { outline: 2px solid; outline-offset: 6px; border-radius: 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .action:hover img { translate: 4px 0; } }
+@media (max-width: 767.98px) { .hero { min-height: 0; } }
+
+/* Work (Figma node 2277:868, phone 2238:596) */
+.work { padding: calc(var(--work-top) * var(--wide)) var(--edge) calc(var(--work-bottom) * var(--wide)); }
+.work__label { font-size: var(--label-size); font-weight: var(--label-weight); line-height: 1.2308; }
+.work__title {
+  margin: 0;
+  justify-self: var(--title-align);
+  font-size: calc(var(--title-size) * var(--wide));
+  font-weight: var(--title-weight);
+  line-height: 1.2667;
+}
+.work__lead {
+  max-width: var(--lead-width);
+  margin-top: calc(var(--lead-above) * var(--wide));
+  font-size: var(--lead-size);
+  font-weight: var(--lead-weight);
+  line-height: 1.2778;
+}
+.work__pic {
+  margin-top: calc(var(--pic-top) * var(--wide));
+  aspect-ratio: var(--pic-ratio);
+  background: color-mix(in oklab, var(--pic-day), var(--pic-night) var(--night));
+}
+.work__copy {
+  position: relative;  /* runs over the picture */
+  max-width: var(--copy-measure);
+  margin-top: calc(var(--copy-over) * -1 * var(--wide));
+  font-size: max(var(--copy-min), var(--copy-size) * var(--wide));
+  font-weight: var(--copy-weight);
+  line-height: var(--copy-leading);
+}
+.work { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); }
+.work > * { grid-column: 1 / -1; }
+.work__title { grid-column-start: var(--title-col); }
+.work__pic { grid-column: var(--pic-col) / span var(--pic-span); }
+.work__copy { grid-column-start: var(--copy-col); }
+/* Picture beside the heading and lead, its bottom edge setting where the copy starts */
+@media (min-width: 768px) {
+  .work { grid-template-rows: auto auto 1fr auto; }
+  .work__label { grid-row: 1; }
+  .work__title { grid-row: 2; }
+  .work__lead { grid-row: 3; align-self: start; }
+  .work__pic { grid-row: 1 / 4; align-self: start; }
+  .work__copy { grid-row: 4; }
+}
