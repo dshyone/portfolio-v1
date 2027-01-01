@@ -7,14 +7,17 @@
   <meta name="description" content="Product designer based in Manchester, UK. I design logistics and delivery tools at Ligentia.">
   <link rel="icon" href="assets/arrow.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Delight-Bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=eb8294c1">
-  <link rel="stylesheet" href="styles.css?v=f28503a2">
-  <link rel="stylesheet" href="lantern/lantern.css?v=b5cf0cb6">
+  <link rel="stylesheet" href="tokens.css?v=1c61d495">
+  <link rel="stylesheet" href="styles.css?v=ef140b17">
+  <link rel="stylesheet" href="lantern/lantern.css?v=10710de3">
   <!-- Before first paint, so a remembered lit lantern never flashes white -->
   <script>try{if(localStorage.getItem('portfolio-lantern')==='1'){const d=document.documentElement;d.classList.add('night');d.style.setProperty('--night','100%');d.style.setProperty('--night-ink','100%')}}catch{}</script>
   <script type="importmap">{"imports":{"three":"./lantern/vendor/three.module.min.js"}}</script>
 </head>
 <body>
+  <!-- iPhone Safari paints one solid colour behind the clock and its toolbar, read from these. They draw nothing. -->
+  <div class="strip strip--top" aria-hidden="true"></div>
+  <div class="strip strip--bottom" aria-hidden="true"></div>
   <div class="page">
     <header class="top">
       <div class="top__who">
@@ -60,6 +63,6 @@
     </main>
   </div>
 
-  <script type="module" src="main.js?v=b711ce94"></script>
+  <script type="module" src="main.js?v=541ec37a"></script>
 </body>
 </html>

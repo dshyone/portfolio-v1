@@ -107,6 +107,7 @@
     --lantern-right: 46px;
     --lantern-rope: 31px;
     --lantern-size: 63.9px;
+    --mount-width: 18px;
   }
 }
 
@@ -194,6 +195,7 @@
     --lantern-right: 119px;
     --lantern-rope: 31px;
     --lantern-size: 78.8px;
+    --mount-width: 18px;
   }
 }
 
@@ -281,5 +283,6 @@
     --lantern-right: 119px;
     --lantern-rope: 69px;
     --lantern-size: 78.8px;
+    --mount-width: 0px;
   }
 }

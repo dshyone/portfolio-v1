@@ -43,6 +43,42 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* The colours iPhone Safari shows behind the clock and around its address pill (see index.html).
+   It needs a fixed, full-width element over 10px tall with a plain background-color. Clipping that to
+   text that is not there keeps it invisible. At night the lantern's dark veil is mixed in. */
+.strip {
+  --veil: calc(var(--light-floor) * 100%);
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 12px;
+  pointer-events: none;
+  background-color: var(--paper-day);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.strip--top { top: 0; }
+.strip--bottom { bottom: 0; }
+.night .strip { background-color: color-mix(in srgb, var(--paper-night) var(--veil), #050605); }
+@media (max-width: 767.98px) {
+  .strip--bottom { background-color: var(--bar-day); }
+  .night .strip--bottom { background-color: color-mix(in srgb, var(--bar-night) var(--veil), #050605); }
+}
+
+/* Ceiling mount: nothing can be drawn behind the iPhone's clock, so the rope hangs from this instead */
+.lantern::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(var(--lantern-right) + var(--safe-right));
+  translate: 50% 0;
+  width: var(--mount-width);
+  height: calc(var(--mount-width) / 3);
+  border-radius: 0 0 99px 99px;
+  background: color-mix(in oklab, var(--rope-day), var(--rope-night) var(--night));
+}
+
 /* Top bar: name and role, current page in the centre, menu on the right.
    The centre gives way when the name and role need the space. */
 .top {
@@ -108,10 +144,11 @@ body {
     --cut: transparent calc(var(--bar-curve) - .5px), #000 var(--bar-curve);
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--bar-curve)) 0 -120px;  /* runs on below: iPhone Safari shows the page behind its address pill */
+    inset: calc(-1 * var(--bar-curve)) 0 0;
     z-index: -1;
     pointer-events: none;
-    background: color-mix(in srgb, var(--glass) var(--bar-opacity), transparent);
+    /* Solid at the very bottom, to meet the strip Safari paints below it */
+    background: linear-gradient(to top, var(--glass), color-mix(in srgb, var(--glass) var(--bar-opacity), transparent) 75%);
     -webkit-backdrop-filter: blur(var(--bar-blur));
     backdrop-filter: blur(var(--bar-blur));
     -webkit-mask:

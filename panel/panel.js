@@ -47,7 +47,7 @@ const GROUPS = [
     bare('copy-col', 'Text column', 1, 12), bare('copy-over', 'Overlap on image', -80, 400, 1, 'px'), bare('copy-size', 'Text size', 16, 96, .01, 'px'), px('copy-min', 'Never below', 12, 64),
     em('copy-measure', 'Line width', 6, 30, .0001), { ...weight('copy-weight'), label: 'Text weight' }, bare('copy-leading', 'Line height', .9, 1.8, .01, '×'),
     bare('work-bottom', 'Space at bottom', 0, 300, 1, 'px')]],
-  ['Lantern', [px('lantern-right', 'From right edge', 20, 400), px('lantern-rope', 'Rope length', 0, 400), px('lantern-size', 'Size', 40, 400, .1)]],
+  ['Lantern', [px('lantern-right', 'From right edge', 20, 400), px('lantern-rope', 'Rope length', 0, 400), px('lantern-size', 'Size', 40, 400, .1), px('mount-width', 'Ceiling mount', 0, 60)]],
 ];
 const SHARED = [
   ['Colours', [['paper-day', 'Light background'], ['ink-day', 'Light text'], ['paper-night', 'Dark background'], ['ink-night', 'Dark text'], ['bar-day', 'Light menu bar'], ['bar-night', 'Dark menu bar'], ['pic-day', 'Light image box'], ['pic-night', 'Dark image box']].map(([key, label]) => ({ key, label, color: true }))],
