@@ -19,7 +19,10 @@ const GROUPS = [
     bare('quote-leading', 'Line height', .9, 1.8, .01, '×'), em('quote-tracking', 'Letter spacing', -.06, .06, .005)]],
   ['Quote credit', [px('by-top', 'Space above', 0, 80), px('by-gap', 'Gap between', 0, 32), px('by-size', 'Size', 10, 32, .5), weight('by-weight')]],
   ['Intro', [
-    bare('intro-col', 'Starts on column', 1, 12), px('intro-above', 'Least space above', 0, 200), px('intro-width', 'Width', 180, 700),
+    bare('intro-col', 'Starts on column', 1, 12), 
+    { key: 'intro-place', label: 'Position', options: { 'flex-start': 'Set space from quote', 'space-between': 'Bottom of screen' } },
+    // Changing the gap only means something when the intro follows the quote, so it switches Position too.
+    { ...px('intro-above', 'Space from quote', 0, 400), also: { 'intro-place': 'flex-start' } }, px('intro-width', 'Width', 180, 700),
     px('intro-size', 'Size', 12, 40, .5), weight('intro-weight'), bare('intro-leading', 'Line height', .9, 2, .01, '×'),
     bare('page-bottom', 'Space at bottom', 0, 200, 1, 'px')]],
   ['Say hi', [
@@ -36,7 +39,7 @@ const SHARED = [
 // Why a guide can read differently from the number typed in
 const NOTES = {
   Quote: 'Size follows the screen and space above shrinks on short screens, so the guides can show less than these numbers.',
-  Intro: 'The intro sits at the bottom of the screen, so the gap above it is often larger than this. Space at the bottom shrinks on short screens.',
+  Intro: 'Changing the space from quote moves the intro up to follow the quote. Choose Bottom of screen to pin it back down.',
 };
 const DEVICES = {
   phone: { name: 'Phone', range: 'Under 768px wide', media: '(max-width: 767.98px)', w: 375, h: 812 },
@@ -81,7 +84,11 @@ function row(p, scope) {
   const id = `p-${p.key}`, undo = el('button', { type: 'button', className: 'undo', title: 'Undo this change', ariaLabel: `Undo ${p.label}` });
   const r = el('div', { className: 'row' }, el('label', { htmlFor: id, textContent: p.label })); r.dataset.key = p.key;
   let show;
-  const commit = v => { edits[scope][p.key] = v; apply(scope === 'all'); r.classList.toggle('changed', p.key in edits[scope]); };
+  const commit = v => {
+    Object.assign(edits[scope], { [p.key]: v }, p.also); apply(scope === 'all'); r.sync();
+    for (const k in p.also) { const other = groups.querySelector(`[data-key="${k}"]`); other.show(); other.sync(); }
+  };
+  r.sync = () => r.classList.toggle('changed', p.key in edits[scope]);
   if (p.options) {
     const s = el('select', { id }, ...Object.entries(p.options).map(([v, t]) => el('option', { value: v, textContent: t })));
     s.onchange = () => commit(s.value); show = () => { s.value = value(scope, p.key); }; r.append(s);
@@ -99,7 +106,7 @@ function row(p, scope) {
     r.append(range, num, el('span', { className: 'unit', textContent: p.unit }));
   }
   undo.onclick = () => { delete edits[scope][p.key]; apply(scope === 'all'); show(); r.classList.remove('changed'); };
-  r.append(undo); show(); r.classList.toggle('changed', p.key in edits[scope]);
+  r.append(undo); r.show = show; show(); r.sync();
   r.onpointerenter = () => { active = p.key; }; r.onpointerleave = () => { active = null; };
   r.addEventListener('focusin', () => { active = p.key; }); r.addEventListener('focusout', () => { active = null; });
   return r;

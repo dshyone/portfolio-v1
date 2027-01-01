@@ -59,8 +59,8 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--intro-above);  /* space-between opens this up when there is room */
+  justify-content: var(--intro-place);  /* flex-start: exact gap below the quote, space-between: intro sits at the bottom */
+  gap: var(--intro-above);
   padding: calc(var(--quote-top) * var(--short)) 0 calc(var(--page-bottom) * var(--short));
 }
 

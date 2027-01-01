@@ -31,8 +31,8 @@
     --head-clear: 96px;
     /* Quote */
     --quote-col: 1;
-    --quote-top: 96;
-    --quote-size: 28.875;
+    --quote-top: 40;
+    --quote-size: 27;
     --quote-min: 26px;
     --quote-max: 44px;
     --quote-measure: 16.37em;
@@ -46,7 +46,8 @@
     --by-weight: 300;
     /* Intro */
     --intro-col: 1;
-    --intro-above: 56px;
+    --intro-place: flex-start;
+    --intro-above: 40px;
     --intro-width: 330px;
     --intro-size: 18px;
     --intro-weight: 400;
@@ -62,7 +63,7 @@
     /* Lantern */
     --lantern-right: 46px;
     --lantern-rope: 31px;
-    --lantern-size: 78.8px;
+    --lantern-size: 63.9px;
   }
 }
 
@@ -98,6 +99,7 @@
     --by-weight: 300;
     /* Intro */
     --intro-col: 9;
+    --intro-place: space-between;
     --intro-above: 24px;
     --intro-width: 330px;
     --intro-size: 18px;
@@ -150,6 +152,7 @@
     --by-weight: 300;
     /* Intro */
     --intro-col: 9;
+    --intro-place: space-between;
     --intro-above: 24px;
     --intro-width: 330px;
     --intro-size: 18px;
