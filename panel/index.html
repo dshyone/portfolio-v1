@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Properties: portfolio v1</title>
+  <link rel="icon" href="../assets/arrow.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="stage" aria-label="Preview">
+    <div class="device">
+      <iframe src="../" title="Portfolio preview"></iframe>
+      <div class="guides" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="reopen" hidden>Properties <kbd>P</kbd></button>
+  </main>
+
+  <aside class="panel" aria-label="Properties">
+    <header class="panel__top">
+      <div class="bar">
+        <h1>Properties</h1>
+        <button type="button" class="quiet" id="hide">Hide <kbd>P</kbd></button>
+      </div>
+      <div class="seg" id="devices" role="group" aria-label="Breakpoint"></div>
+      <div class="bar">
+        <span class="size"><input id="w" type="number" min="280" max="2560" aria-label="Preview width"> × <input id="h" type="number" min="400" max="1600" aria-label="Preview height"></span>
+        <span id="range"></span>
+      </div>
+      <div class="bar">
+        <div class="chips" id="layers" role="group" aria-label="Guides">
+          <button type="button" data-layer="columns" aria-pressed="true">Columns</button>
+          <button type="button" data-layer="spacing" aria-pressed="true">Spacing</button>
+          <button type="button" data-layer="type" aria-pressed="false">Type</button>
+        </div>
+        <button type="button" class="quiet" id="night" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+    <div class="panel__body" id="groups"></div>
+    <footer class="panel__foot">
+      <p id="status" role="status"></p>
+      <div class="bar">
+        <button type="button" id="copy" class="main">Copy CSS</button>
+        <button type="button" id="reset" class="quiet">Reset all</button>
+      </div>
+    </footer>
+  </aside>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

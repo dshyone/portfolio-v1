@@ -1,4 +1,5 @@
-/* Figma: Chukwuka's Portfolio v2, node 2258:767 (1440 × 864 frame). */
+/* Figma: Chukwuka's Portfolio v2, node 2258:767 (1440 × 864 frame).
+   The values live in tokens.css; this file is how they are used. */
 @font-face { font-family: Delight; font-weight: 300; font-display: swap; src: url(fonts/Delight-Light.otf) format("opentype"); }
 @font-face { font-family: Delight; font-weight: 400; font-display: swap; src: url(fonts/Delight-Regular.otf) format("opentype"); }
 @font-face { font-family: Delight; font-weight: 700; font-display: swap; src: url(fonts/Delight-Bold.otf) format("opentype"); }
@@ -6,11 +7,19 @@
 :root {
   color-scheme: light;
   /* --night runs 0% to 100% as the lantern is lit (lantern/lantern.js) */
-  --ink: color-mix(in oklab, #000, #fff1da var(--night-ink));
-  --paper: color-mix(in oklab, #fff, #0b0908 var(--night));
-  --edge: 24px;
-  /* 49px on the 1440 × 864 frame, limited by whichever side is tighter */
-  --quote: clamp(32px, min(3.403vw, 5.671svh), 80px);
+  --ink: color-mix(in oklab, var(--ink-day), var(--ink-night) var(--night-ink));
+  --paper: color-mix(in oklab, var(--paper-day), var(--paper-night) var(--night));
+  /* --fit: 1px on the breakpoint's own frame, scaling with the screen.
+     --short: 1px, shrinking only on screens shorter than the frame. */
+  --fit: calc(100vw / 375);
+  --short: 1px;
+  --column: calc((100% - 2 * var(--edge) + var(--gutter)) / var(--columns));
+}
+@media (min-width: 768px) {
+  :root { --fit: min(100vw / 1024, 100svh / 614.4); --short: min(1px, 100svh / 864); }
+}
+@media (min-width: 1200px) {
+  :root { --fit: min(100vw / 1440, 100svh / 864); }
 }
 :root.night { color-scheme: dark; }
 
@@ -35,72 +44,69 @@ body {
 
 /* Name and role */
 .top {
-  display: flex;
+  display: grid;
+  grid-auto-flow: var(--head-flow);  /* column: side by side, row: stacked */
+  justify-content: start;
+  justify-items: start;
   align-items: center;
-  gap: 16px;
-  padding: var(--edge) 96px 0 var(--edge);  /* right side clears the lantern */
+  gap: var(--head-gap);
+  padding: var(--edge) var(--head-clear) 0 var(--edge);  /* right side clears the lantern */
 }
-.top__name { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: .02em; white-space: nowrap; }
-.top__role { text-wrap: balance; font-size: 13px; font-weight: 300; line-height: 16px; }
+.top__name { font-size: var(--name-size); font-weight: var(--name-weight); line-height: 1.2667; letter-spacing: .02em; white-space: nowrap; }
+.top__role { font-size: var(--role-size); font-weight: var(--role-weight); line-height: 1.2308; text-wrap: balance; }
 
 .hero {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;  /* space-between opens this to 40px on the Figma frame */
-  padding: min(80px, 9.26svh) 0 min(72px, 8.33svh);
+  gap: var(--intro-above);  /* space-between opens this up when there is room */
+  padding: calc(var(--quote-top) * var(--short)) 0 calc(var(--page-bottom) * var(--short));
 }
 
 /* Testimonial */
-.quote { margin-left: calc(8.333% + 22px); }
+.quote { margin: 0 var(--edge) 0 calc(var(--edge) + (var(--quote-col) - 1) * var(--column)); }
 .quote__text {
-  width: 16.37em;  /* 802px at 49px: keeps the same line breaks at every size */
-  font-size: var(--quote);
-  font-weight: 700;
-  line-height: 1.2653;
-  letter-spacing: -.02em;
+  max-width: var(--quote-measure);  /* in em: keeps the same line breaks at every size */
+  font-size: clamp(var(--quote-min), var(--quote-size) * var(--fit), var(--quote-max));
+  font-weight: var(--quote-weight);
+  line-height: var(--quote-leading);
+  letter-spacing: var(--quote-tracking);
 }
 .quote__by {
   display: grid;
-  gap: 4px;
-  margin-top: 16px;
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 16px;
+  justify-items: start;
+  gap: var(--by-gap);
+  margin-top: var(--by-top);
+  font-size: var(--by-size);
+  font-weight: var(--by-weight);
+  line-height: 1.2308;
 }
 
-/* Introduction and contact */
+/* Introduction and contact: starts on its column, pulled left if it would not fit */
 .intro {
-  width: 330px;
-  margin-left: min(calc(66.667% + 8px), calc(100% - 330px - var(--edge)));
-  font-size: 18px;
-  line-height: 23px;
+  width: min(var(--intro-width), 100% - 2 * var(--edge));
+  margin-left: max(var(--edge), min(var(--edge) + (var(--intro-col) - 1) * var(--column), 100% - var(--intro-width) - var(--edge)));
+  font-size: var(--intro-size);
+  font-weight: var(--intro-weight);
+  line-height: var(--intro-leading);
 }
 .say-hi {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 24px;
+  gap: var(--arrow-gap);
+  margin-top: var(--hi-top);
   color: inherit;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 27px;
-  letter-spacing: .02em;
+  font-size: var(--hi-size);
+  font-weight: var(--hi-weight);
+  line-height: 1.2857;
+  letter-spacing: var(--hi-tracking);
   text-decoration: none;
+  vertical-align: top;
 }
 .say-hi span { text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font; text-decoration-thickness: from-font; }
-.say-hi img { rotate: 180deg; transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
+.say-hi img { width: var(--arrow-size); height: var(--arrow-size); rotate: 180deg; transition: translate .2s cubic-bezier(.23, 1, .32, 1); }
 .say-hi::after { content: ""; position: absolute; inset: -9px -8px; }  /* 45px tall tap area */
 .say-hi:focus-visible { outline: 2px solid; outline-offset: 6px; border-radius: 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .say-hi:hover img { translate: 4px 0; } }
-
-/* Not in Figma yet: phones and small tablets */
-@media (max-width: 767px) {
-  .top { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .hero { gap: 56px; padding: 96px var(--edge) 48px; }
-  .quote { margin-left: 0; }
-  .quote__text { width: auto; max-width: 16.37em; font-size: clamp(26px, 7.7vw, 44px); line-height: 1.2; }
-  .intro { width: auto; max-width: 330px; margin-left: 0; }
-}

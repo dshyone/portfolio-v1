@@ -1,13 +1,19 @@
 import { mountLantern } from './lantern/lantern.js';
 
-mountLantern({
-  // Look carried over from hero-kit-lantern/lantern-settings.js
-  flameHeight: .64, reach: 210, falloff: 2.2, floor: .6, warmth: .32, frameShadow: 2,
+// Sizes and light come from tokens.css, so the page and the panel share one source.
+const token = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+const light = () => ({
+  reach: token('--light-reach'), falloff: token('--light-falloff'), floor: token('--light-floor'),
+  warmth: token('--light-warmth'), flicker: token('--light-flicker'),
+});
+
+const lantern = window.lantern = mountLantern({
+  ...light(),
+  flameHeight: .64, frameShadow: 2,
   label: false,
   storageKey: 'portfolio-lantern',
-  // Figma: 31px of rope, 112.6px lantern, rope 55px from the right edge.
-  // Phones: 30% smaller, moved right so it keeps the same 24px margin.
-  place: ({ width }) => width < 768
-    ? { x: width - 46, wire: 31, height: 78.8 }
-    : { x: width - 55, wire: 31, height: 112.6 },
+  place: ({ width }) => ({ x: width - token('--lantern-right'), wire: token('--lantern-rope'), height: token('--lantern-size') }),
 });
+
+// The panel calls this after changing a token.
+window.refreshLantern = relight => lantern.set(relight ? light() : {});

@@ -1,0 +1,171 @@
+/* Every size, space and colour on the site, per breakpoint.
+   Edit here, or open /panel/, adjust, press "Copy CSS" and paste over this whole file. */
+:root {
+  /* Colours */
+  --paper-day: #ffffff;
+  --ink-day: #000000;
+  --paper-night: #0b0908;
+  --ink-night: #fff1da;
+  /* Lantern light */
+  --light-reach: 210;
+  --light-falloff: 2.2;
+  --light-floor: 0.6;
+  --light-warmth: 0.32;
+  --light-flicker: 0.5;
+}
+
+/* Phone */
+@media (max-width: 767.98px) {
+  :root {
+    /* Grid */
+    --columns: 4;
+    --gutter: 16px;
+    --edge: 24px;
+    /* Name and role */
+    --head-flow: row;
+    --head-gap: 4px;
+    --name-size: 15px;
+    --name-weight: 700;
+    --role-size: 13px;
+    --role-weight: 300;
+    --head-clear: 96px;
+    /* Quote */
+    --quote-col: 1;
+    --quote-top: 96;
+    --quote-size: 28.875;
+    --quote-min: 26px;
+    --quote-max: 44px;
+    --quote-measure: 16.37em;
+    --quote-weight: 700;
+    --quote-leading: 1.2;
+    --quote-tracking: -0.02em;
+    /* Quote credit */
+    --by-top: 16px;
+    --by-gap: 4px;
+    --by-size: 13px;
+    --by-weight: 300;
+    /* Intro */
+    --intro-col: 1;
+    --intro-above: 56px;
+    --intro-width: 330px;
+    --intro-size: 18px;
+    --intro-weight: 400;
+    --intro-leading: 1.2778;
+    --page-bottom: 48;
+    /* Say hi */
+    --hi-top: 24px;
+    --hi-size: 21px;
+    --hi-weight: 700;
+    --hi-tracking: 0.02em;
+    --arrow-gap: 8px;
+    --arrow-size: 16px;
+    /* Lantern */
+    --lantern-right: 46px;
+    --lantern-rope: 31px;
+    --lantern-size: 78.8px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  :root {
+    /* Grid */
+    --columns: 12;
+    --gutter: 24px;
+    --edge: 24px;
+    /* Name and role */
+    --head-flow: column;
+    --head-gap: 16px;
+    --name-size: 15px;
+    --name-weight: 700;
+    --role-size: 13px;
+    --role-weight: 300;
+    --head-clear: 96px;
+    /* Quote */
+    --quote-col: 2;
+    --quote-top: 80;
+    --quote-size: 34.85;
+    --quote-min: 32px;
+    --quote-max: 80px;
+    --quote-measure: 16.37em;
+    --quote-weight: 700;
+    --quote-leading: 1.2653;
+    --quote-tracking: -0.02em;
+    /* Quote credit */
+    --by-top: 16px;
+    --by-gap: 4px;
+    --by-size: 13px;
+    --by-weight: 300;
+    /* Intro */
+    --intro-col: 9;
+    --intro-above: 24px;
+    --intro-width: 330px;
+    --intro-size: 18px;
+    --intro-weight: 400;
+    --intro-leading: 1.2778;
+    --page-bottom: 72;
+    /* Say hi */
+    --hi-top: 24px;
+    --hi-size: 21px;
+    --hi-weight: 700;
+    --hi-tracking: 0.02em;
+    --arrow-gap: 8px;
+    --arrow-size: 16px;
+    /* Lantern */
+    --lantern-right: 55px;
+    --lantern-rope: 31px;
+    --lantern-size: 112.6px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  :root {
+    /* Grid */
+    --columns: 12;
+    --gutter: 24px;
+    --edge: 24px;
+    /* Name and role */
+    --head-flow: column;
+    --head-gap: 16px;
+    --name-size: 15px;
+    --name-weight: 700;
+    --role-size: 13px;
+    --role-weight: 300;
+    --head-clear: 96px;
+    /* Quote */
+    --quote-col: 2;
+    --quote-top: 80;
+    --quote-size: 49;
+    --quote-min: 32px;
+    --quote-max: 80px;
+    --quote-measure: 16.37em;
+    --quote-weight: 700;
+    --quote-leading: 1.2653;
+    --quote-tracking: -0.02em;
+    /* Quote credit */
+    --by-top: 16px;
+    --by-gap: 4px;
+    --by-size: 13px;
+    --by-weight: 300;
+    /* Intro */
+    --intro-col: 9;
+    --intro-above: 24px;
+    --intro-width: 330px;
+    --intro-size: 18px;
+    --intro-weight: 400;
+    --intro-leading: 1.2778;
+    --page-bottom: 72;
+    /* Say hi */
+    --hi-top: 24px;
+    --hi-size: 21px;
+    --hi-weight: 700;
+    --hi-tracking: 0.02em;
+    --arrow-gap: 8px;
+    --arrow-size: 16px;
+    /* Lantern */
+    --lantern-right: 55px;
+    --lantern-rope: 31px;
+    --lantern-size: 112.6px;
+  }
+}
