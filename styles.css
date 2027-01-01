@@ -108,7 +108,7 @@ body {
     --cut: transparent calc(var(--bar-curve) - .5px), #000 var(--bar-curve);
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--bar-curve)) 0 0;
+    inset: calc(-1 * var(--bar-curve)) 0 -120px;  /* runs on below: iPhone Safari shows the page behind its address pill */
     z-index: -1;
     pointer-events: none;
     background: color-mix(in srgb, var(--glass) var(--bar-opacity), transparent);
