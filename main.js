@@ -1,4 +1,4 @@
-import { mountLantern } from './lantern/lantern.js';
+import { mountLantern } from './lantern/lantern.js?v=b595682e';
 
 // Sizes and light come from tokens.css, so the page and the panel share one source.
 const token = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));

@@ -241,7 +241,7 @@ addEventListener('resize', fit);
 // ---- Start once the preview is in
 function start() {
   win = frame.contentWindow; doc = frame.contentDocument;
-  const sheet = [...doc.styleSheets].find(s => s.href?.endsWith('/tokens.css'));
+  const sheet = [...doc.styleSheets].find(s => s.href && new URL(s.href).pathname.endsWith('/tokens.css'));
   const read = rule => Object.fromEntries([...rule.style].map(k => [k.slice(2), rule.style.getPropertyValue(k).trim()]));
   const [all, ...media] = sheet.cssRules; base.all = read(all);
   Object.keys(DEVICES).forEach((id, i) => { base[id] = read(media[i].cssRules[0]); });
