@@ -12,7 +12,7 @@ const lantern = window.lantern = mountLantern({
   flameHeight: .64, frameShadow: 2,
   label: false,
   storageKey: 'portfolio-lantern',
-  place: ({ width }) => ({ x: width - token('--lantern-right'), wire: token('--lantern-rope'), height: token('--lantern-size') }),
+  place: ({ width }) => ({ x: width - token('--lantern-right') - (token('--safe-right') || 0), wire: token('--lantern-rope'), height: token('--lantern-size') }),
 });
 
 // The panel calls this after changing a token.

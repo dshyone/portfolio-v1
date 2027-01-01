@@ -13,6 +13,10 @@
      --short: 1px, shrinking only on screens shorter than the frame. */
   --fit: calc(100vw / 375);
   --short: 1px;
+  /* iPhone notch and home bar; 0 everywhere else. viewport-fit=cover in index.html turns these on. */
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --column: calc((100% - 2 * var(--edge) + var(--gutter)) / var(--columns));
 }
 @media (min-width: 768px) {
@@ -28,6 +32,7 @@ h1, p, figure, blockquote { margin: 0; }
 
 body {
   margin: 0;
+  padding: 0 var(--safe-right) 0 var(--safe-left);  /* landscape: clear of the notch */
   background: var(--paper);
   color: var(--ink);
   font-family: Delight, system-ui, sans-serif;
@@ -85,6 +90,11 @@ body {
 /* Phone (layout from Figma node 2238:656): page name and menu sit in a bar fixed to the bottom.
    The page reads as a sheet with rounded bottom corners that scrolls under a blurred bar. */
 @media (max-width: 767.98px) {
+  :root {
+    /* Extra height only when the space under the menu is smaller than the iPhone's home bar area */
+    --bar-room: max(0px, var(--safe-bottom) - (var(--bar-height) - var(--bar-top) - var(--menu-size) * 1.25));
+    --bar-total: calc(var(--bar-height) + var(--bar-room));
+  }
   .top { display: block; }
   .top__bar {
     position: fixed;
@@ -92,7 +102,7 @@ body {
     z-index: 5;  /* above the page, below the lantern's darkness so it dims with everything else */
     display: flex;
     align-items: flex-start;
-    height: var(--bar-height);
+    height: var(--bar-total);
     padding: var(--bar-top) var(--edge) 0;
     line-height: calc(var(--menu-size) * 1.25);
   }
@@ -129,7 +139,7 @@ body {
     box-shadow: 0 8px 12px -8px rgb(0 0 0 / .12);
   }
   .top__menu { margin-left: auto; }
-  .page { padding-bottom: var(--bar-height); }  /* so the bar never covers the end of the page */
+  .page { padding-bottom: var(--bar-total); }  /* so the bar never covers the end of the page */
 }
 @media (prefers-reduced-transparency: reduce) { :root { --bar-opacity: 100% !important; } }
 
