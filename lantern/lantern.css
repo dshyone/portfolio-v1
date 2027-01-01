@@ -1,0 +1,19 @@
+/* Lantern light switch. Pair with lantern.js. */
+@property --night{syntax:'<percentage>';inherits:true;initial-value:0%}
+@property --night-ink{syntax:'<percentage>';inherits:true;initial-value:0%}
+.lantern-glow,.lantern-dark{position:fixed;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.lantern-glow{z-index:-1}
+.lantern-dark{z-index:10}
+.lantern{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.lantern-swing{position:absolute;top:0;width:0;transform-origin:0 0;will-change:transform}
+.lantern-wire{position:absolute;left:calc(var(--rope-w)*-.5);top:-20px;width:var(--rope-w);height:calc(var(--len) + 24px);background:color-mix(in oklab,var(--rope-day),var(--rope-night) var(--night))}
+/* Hung from a point on the page instead of the top edge: the rope starts at a nail */
+.lantern.hooked .lantern-wire{top:0;height:calc(var(--len) + 4px)}
+.lantern.hooked .lantern-wire::before{content:"";position:absolute;left:50%;top:0;width:calc(var(--rope-w) + 6px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:inherit}
+.lantern-body{position:absolute;left:0;top:calc(var(--len) + var(--h)*.5);width:0;height:0}
+.lantern-body canvas{position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:0;pointer-events:none}
+.lantern-body canvas.ready{opacity:1}
+.lantern-switch{appearance:none;border:0;background:none;padding:0;position:absolute;width:calc(var(--h)*.6);height:var(--h);left:calc(var(--h)*-.3);top:calc(var(--h)*-.5);border-radius:24px;color:inherit;pointer-events:auto;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.lantern-switch:active{cursor:grabbing}
+.lantern-switch:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.lantern-hint{position:absolute;margin:0;translate:-50% 0;white-space:nowrap;font-size:15px;line-height:1.35;font-weight:700}
