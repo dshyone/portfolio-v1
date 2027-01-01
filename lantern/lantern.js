@@ -197,7 +197,7 @@ export function mountLantern(options = {}) {
   const flameY = SEAT + .1;
 
   let t = lit ? 1 : 0, tween = null, raf = 0, last = 0, wake = 0, lastT = -1, time = 0, flick = 1;
-  let ft = 0, repaint = false, top = 0, H, len, nx, size, a = reduced() ? 0 : .11, v = 0, yaw = opts.turn * Math.PI / 180, yv = 0, lean = 0, held = false, target = 0, sy = scrollY;
+  let ft = 0, repaint = false, top = 0, above = 0, H, len, nx, size, a = reduced() ? 0 : .11, v = 0, yaw = opts.turn * Math.PI / 180, yv = 0, lean = 0, held = false, target = 0, sy = scrollY;
   const kick = (ms = 1500) => { wake = Math.max(wake, performance.now() + ms); if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
   const sync = () => { btn.setAttribute('aria-checked', lit); hint.textContent = lit ? opts.labelOn : opts.labelOff; hint.hidden = !opts.label; };
 
@@ -215,9 +215,10 @@ export function mountLantern(options = {}) {
     // Short screens (landscape phones): keep the whole lantern in view.
     if (len + H > innerHeight - 40) { H = Math.min(H, innerHeight * .62); len = Math.max(24, innerHeight - H - 60); }
     len *= pos.rope; H *= pos.size; top = innerHeight * pos.hook / 100;
+    above = top > 0 ? 0 : p.above || 0;  // how far above the page's top edge the rope swings from
     nx = pos.x == null ? p.x : innerWidth * pos.x / 100;
     swing.style.left = nx + 'px'; swing.style.top = top + 'px'; root.classList.toggle('hooked', top > 0);
-    for (const [k, v] of Object.entries({ '--h': H + 'px', '--len': len + 'px', '--rope-w': opts.ropeWidth + 'px', '--rope-day': opts.ropeDay, '--rope-night': opts.ropeNight })) root.style.setProperty(k, v);
+    for (const [k, v] of Object.entries({ '--h': H + 'px', '--len': len + 'px', '--above': above + 'px', '--rope-w': opts.ropeWidth + 'px', '--rope-day': opts.ropeDay, '--rope-night': opts.ropeNight })) root.style.setProperty(k, v);
     hint.style.left = nx + 'px'; hint.style.top = top + len + H + opts.labelGap + 'px'; hint.style.fontSize = opts.labelSize + 'px';
     L?.resize(Math.round(H * L.unit));
   }
@@ -265,7 +266,7 @@ export function mountLantern(options = {}) {
     lean = lerp(lean, clamp(-v * .5 - a * .6, -.6, .6), .15);
     swing.style.transform = `rotate(${a}rad)`;
     L?.render({ t, flick, time: ft }, { yaw, lean });
-    const R = len + H * (.5 - flameY), x = nx - Math.sin(a) * R, y = top + Math.cos(a) * R;
+    const R = above + len + H * (.5 - flameY), x = nx - Math.sin(a) * R, y = top - above + Math.cos(a) * R;
 
     if (t !== lastT) {
       html.style.setProperty('--night', (smooth(.05, .75, t) * 100).toFixed(1) + '%');
@@ -294,7 +295,7 @@ export function mountLantern(options = {}) {
   btn.addEventListener('pointerdown', e => { if (e.button) return; id = e.pointerId; swallow = false; sx = e.clientX; sY = e.clientY; btn.setPointerCapture(id); }, on);
   btn.addEventListener('pointermove', e => {
     if (e.pointerId !== id || (!swallow && Math.hypot(e.clientX - sx, e.clientY - sY) < 6)) return;
-    held = swallow = true; target = clamp(Math.atan2(-(e.clientX - nx), len + H * .5), -.6, .6); kick();
+    held = swallow = true; target = clamp(Math.atan2(-(e.clientX - nx), above + len + H * .5), -.6, .6); kick();
   }, on);
   for (const n of ['pointerup', 'pointercancel']) btn.addEventListener(n, e => { if (e.pointerId === id) { id = null; held = false; kick(); } }, on);
   btn.addEventListener('click', e => { if (swallow && e.detail) { swallow = false; return; } setLit(!lit); }, on);
