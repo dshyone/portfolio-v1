@@ -7,8 +7,8 @@
   <meta name="description" content="Product designer based in Manchester, UK. I design logistics and delivery tools at Ligentia.">
   <link rel="icon" href="assets/arrow.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/Delight-Bold.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="tokens.css?v=cac83228">
-  <link rel="stylesheet" href="styles.css?v=e1ea3abb">
+  <link rel="stylesheet" href="tokens.css?v=21628380">
+  <link rel="stylesheet" href="styles.css?v=bb7c1a0f">
   <link rel="stylesheet" href="lantern/lantern.css?v=10710de3">
   <!-- Before first paint, so a remembered lit lantern never flashes white -->
   <script>try{if(localStorage.getItem('portfolio-lantern')==='1'){const d=document.documentElement;d.classList.add('night');d.style.setProperty('--night','100%');d.style.setProperty('--night-ink','100%')}}catch{}</script>
@@ -17,8 +17,15 @@
 <body>
   <div class="page">
     <header class="top">
-      <h1 class="top__name">Chukwuka Ezeoke</h1>
-      <p class="top__role">Product Designer based in Manchester, UK</p>
+      <div class="top__who">
+        <h1 class="top__name">Chukwuka Ezeoke</h1>
+        <p class="top__role">Product Designer based in Manchester, UK</p>
+      </div>
+      <div class="top__bar">
+        <p class="top__page">/ home</p>
+        <!-- TODO: opens nothing until the menu is designed. -->
+        <button type="button" class="top__menu">(MENU)</button>
+      </div>
     </header>
 
     <main class="hero">

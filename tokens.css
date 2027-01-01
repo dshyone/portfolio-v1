@@ -6,6 +6,8 @@
   --ink-day: #000000;
   --paper-night: #0b0908;
   --ink-night: #fff1da;
+  --bar-day: #eeeeee;
+  --bar-night: #2a2420;
   /* Lantern light */
   --light-reach: 210;
   --light-falloff: 2.2;
@@ -26,9 +28,19 @@
     --head-gap: 4px;
     --name-size: 15px;
     --name-weight: 700;
+    --name-tracking: 0em;
     --role-size: 13px;
     --role-weight: 300;
     --head-clear: 96px;
+    /* Page and menu */
+    --page-show: block;
+    --page-size: 13px;
+    --page-weight: 300;
+    --menu-size: 16px;
+    --menu-weight: 700;
+    --menu-tracking: 0.02em;
+    --bar-height: 68px;
+    --bar-top: 16px;
     /* Quote */
     --quote-col: 1;
     --quote-top: 40;
@@ -79,19 +91,27 @@
     --head-gap: 16px;
     --name-size: 15px;
     --name-weight: 700;
+    --name-tracking: 0em;
     --role-size: 13px;
     --role-weight: 300;
-    --head-clear: 96px;
+    --head-clear: 216px;
+    /* Page and menu */
+    --page-show: block;
+    --page-size: 13px;
+    --page-weight: 300;
+    --menu-size: 15px;
+    --menu-weight: 700;
+    --menu-tracking: 0em;
     /* Quote */
     --quote-col: 2;
     --quote-top: 80;
     --quote-size: 34.85;
     --quote-min: 32px;
     --quote-max: 80px;
-    --quote-measure: 16.37em;
+    --quote-measure: 16.7083em;
     --quote-weight: 700;
-    --quote-leading: 1.2653;
-    --quote-tracking: -0.02em;
+    --quote-leading: 1.2708;
+    --quote-tracking: 0em;
     /* Quote credit */
     --by-top: 16px;
     --by-gap: 4px;
@@ -114,7 +134,7 @@
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
-    --lantern-right: 46px;
+    --lantern-right: 119px;
     --lantern-rope: 31px;
     --lantern-size: 78.8px;
   }
@@ -132,19 +152,27 @@
     --head-gap: 16px;
     --name-size: 15px;
     --name-weight: 700;
+    --name-tracking: 0em;
     --role-size: 13px;
     --role-weight: 300;
-    --head-clear: 96px;
+    --head-clear: 216px;
+    /* Page and menu */
+    --page-show: block;
+    --page-size: 13px;
+    --page-weight: 300;
+    --menu-size: 15px;
+    --menu-weight: 700;
+    --menu-tracking: 0em;
     /* Quote */
     --quote-col: 2;
     --quote-top: 80;
     --quote-size: 48;
     --quote-min: 32px;
     --quote-max: 80px;
-    --quote-measure: 16.37em;
+    --quote-measure: 16.7083em;
     --quote-weight: 700;
-    --quote-leading: 1.2653;
-    --quote-tracking: -0.02em;
+    --quote-leading: 1.2708;
+    --quote-tracking: 0em;
     /* Quote credit */
     --by-top: 16px;
     --by-gap: 4px;
@@ -167,8 +195,8 @@
     --arrow-gap: 8px;
     --arrow-size: 16px;
     /* Lantern */
-    --lantern-right: 46px;
-    --lantern-rope: 31px;
+    --lantern-right: 119px;
+    --lantern-rope: 69px;
     --lantern-size: 78.8px;
   }
 }

@@ -11,7 +11,13 @@ const GROUPS = [
   ['Name and role', [
     { key: 'head-flow', label: 'Layout', options: { column: 'Side by side', row: 'Stacked' } },
     px('head-gap', 'Gap between', 0, 48), px('name-size', 'Name size', 10, 40, .5), { ...weight('name-weight'), label: 'Name weight' },
-    px('role-size', 'Role size', 10, 32, .5), { ...weight('role-weight'), label: 'Role weight' }, px('head-clear', 'Room for lantern', 0, 200)]],
+    { ...em('name-tracking', 'Name spacing', -.06, .1, .005) },
+    px('role-size', 'Role size', 10, 32, .5), { ...weight('role-weight'), label: 'Role weight' }, px('head-clear', 'Room on the right', 0, 400)]],
+  ['Page and menu', [
+    { key: 'page-show', label: 'Page name', options: { block: 'Shown', none: 'Hidden' } },
+    px('page-size', 'Page size', 10, 32, .5), { ...weight('page-weight'), label: 'Page weight' },
+    px('menu-size', 'Menu size', 10, 40, .5), { ...weight('menu-weight'), label: 'Menu weight' }, em('menu-tracking', 'Menu spacing', -.06, .1, .005),
+    { ...px('bar-height', 'Bar height', 40, 140), only: 'phone' }, { ...px('bar-top', 'Space in bar', 0, 60), only: 'phone' }]],
   ['Quote', [
     bare('quote-col', 'Starts on column', 1, 12), bare('quote-top', 'Space above', 0, 240, 1, 'px'),
     bare('quote-size', 'Size', 16, 96, .5, 'px'), px('quote-min', 'Never below', 12, 64), px('quote-max', 'Never above', 24, 140),
@@ -31,7 +37,7 @@ const GROUPS = [
   ['Lantern', [px('lantern-right', 'From right edge', 20, 400), px('lantern-rope', 'Rope length', 0, 400), px('lantern-size', 'Size', 40, 400, .1)]],
 ];
 const SHARED = [
-  ['Colours', [['paper-day', 'Light background'], ['ink-day', 'Light text'], ['paper-night', 'Dark background'], ['ink-night', 'Dark text']].map(([key, label]) => ({ key, label, color: true }))],
+  ['Colours', [['paper-day', 'Light background'], ['ink-day', 'Light text'], ['paper-night', 'Dark background'], ['ink-night', 'Dark text'], ['bar-day', 'Light menu bar'], ['bar-night', 'Dark menu bar']].map(([key, label]) => ({ key, label, color: true }))],
   ['Lantern light', [
     bare('light-reach', 'Reach', 60, 900, 5, 'px'), bare('light-falloff', 'Fade speed', .5, 4, .05), bare('light-floor', 'Text brightness', 0, 1, .01),
     bare('light-warmth', 'Glow', 0, 1, .01), bare('light-flicker', 'Flicker', 0, 1, .05)]],
@@ -56,6 +62,7 @@ let edits = { all: {}, phone: {}, tablet: {}, desktop: {} };
 try { Object.assign(edits, JSON.parse(localStorage.getItem(STORE))); } catch {}
 let size = { w: 1440, h: 864 }, scale = 1, active = null, win, doc, style;
 const layers = { columns: true, spacing: true, type: false };
+const fits = (p, scope) => !p.only || p.only === scope;
 const current = () => size.w < 768 ? 'phone' : size.w < 1200 ? 'tablet' : 'desktop';
 const value = (scope, key) => edits[scope][key] ?? base[scope][key];
 const now = key => parseFloat(value(current(), key));
@@ -74,7 +81,7 @@ function apply(relight) {
   $('#reset').disabled = !n;
 }
 function css() {
-  const section = (list, scope, pad) => list.map(([title, props]) => `${pad}/* ${title} */\n` + props.map(p => `${pad}--${p.key}: ${value(scope, p.key)};\n`).join('')).join('');
+  const section = (list, scope, pad) => list.map(([title, props]) => `${pad}/* ${title} */\n` + props.filter(p => fits(p, scope)).map(p => `${pad}--${p.key}: ${value(scope, p.key)};\n`).join('')).join('');
   return `/* Every size, space and colour on the site, per breakpoint.\n   Edit here, or open /panel/, adjust, press "Copy CSS" and paste over this whole file. */\n:root {\n${section(SHARED, 'all', '  ')}}\n`
     + Object.entries(DEVICES).map(([id, d]) => `\n/* ${d.name} */\n@media ${d.media} {\n  :root {\n${section(GROUPS, id, '    ')}  }\n}\n`).join('');
 }
@@ -114,7 +121,7 @@ function row(p, scope) {
 const shut = new Set();
 function build() {
   const scope = current(), make = (list, s) => list.map(([title, props]) => {
-    const d = el('details', { open: !shut.has(title) }, el('summary', { textContent: title }), el('div', {}, ...props.map(p => row(p, s)), ...(NOTES[title] ? [el('p', { className: 'note', textContent: NOTES[title] })] : [])));
+    const d = el('details', { open: !shut.has(title) }, el('summary', { textContent: title }), el('div', {}, ...props.filter(p => fits(p, s)).map(p => row(p, s)), ...(NOTES[title] ? [el('p', { className: 'note', textContent: NOTES[title] })] : [])));
     d.ontoggle = () => shut[d.open ? 'delete' : 'add'](title); return d;
   });
   const top = groups.scrollTop;
@@ -180,6 +187,15 @@ function draw() {
 
   type('.top__name', name, 'Name', ['name-size', 'name-weight'], 'above');
   type('.top__role', role, 'Role', ['role-size', 'role-weight'], stacked ? 'below' : 'right');
+  const phone = current() === 'phone', label = q('.top__page'), menu = q('.top__menu');
+  if (label.width) type('.top__page', label, 'Page', ['page-size', 'page-weight'], phone ? 'above' : 'below');
+  type('.top__menu', menu, 'Menu', ['menu-size', 'menu-weight', 'menu-tracking'], 'above');
+  h((menu.top + menu.bottom) / 2, menu.right, W, ['edge']);
+  if (phone) {
+    const bar = q('.top__bar');
+    v(W * .5, bar.top, bar.bottom, ['bar-height']);
+    v(W * .38, bar.top, menu.top, ['bar-top']);
+  }
   type('.quote__text', quote, 'Quote', ['quote-size', 'quote-weight', 'quote-leading', 'quote-tracking', 'quote-min', 'quote-max'], 'above');
   type('.quote__by', new DOMRect(by.x, by.y, Math.max(who.width, job.width), by.height), 'Credit', ['by-size', 'by-weight'], 'below');
   type('.intro p', intro, 'Intro', ['intro-size', 'intro-weight', 'intro-leading'], 'above');
@@ -199,10 +215,10 @@ function draw() {
   h(intro.top + intro.height / 2, intro.right, W, ['intro-col', 'edge'], (W - intro.right) * s > 40 ? 'on' : 'below');
   v(intro.left + intro.width * .6, intro.bottom, hi.top, ['hi-top']);
   h(hi.bottom + 5, word.right, arrow.left, ['arrow-gap']);
-  v(intro.left + intro.width * .6, hi.bottom, page, ['page-bottom']);
+  v(intro.left + intro.width * .6, hi.bottom, page - (phone ? now('bar-height') : 0), ['page-bottom']);
   // The lantern swings, so these use its resting place.
   const lx = W - now('lantern-right'), rope = now('lantern-rope'), ls = now('lantern-size');
-  v(lx, 0, rope, ['lantern-rope']);
+  v(lx, 0, rope, ['lantern-rope'], 'left');
   v(lx - ls * .36, rope, rope + ls, ['lantern-size'], 'left');
   h(rope + ls + 8, lx, W, ['lantern-right']);
   if (visible('spacing', ['head-clear']) && active === 'head-clear') h(name.bottom + 30, W - now('head-clear'), W, ['head-clear']);
